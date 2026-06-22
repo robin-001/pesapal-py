@@ -8,7 +8,7 @@ with a ``ResponseId``.
 
 This module requires the optional ``mobilemoney`` extra::
 
-    pip install "pesapal-py[mobilemoney]"
+    pip install "pesapal-python[mobilemoney]"
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def initiate_mobile_money_payment(
     if not _SELENIUM_AVAILABLE:
         raise PesapalMobileMoneyError(
             "Selenium is not installed. Install the optional extra: "
-            'pip install "pesapal-py[mobilemoney]"'
+            'pip install "pesapal-python[mobilemoney]"'
         )
 
     owns_driver = driver is None

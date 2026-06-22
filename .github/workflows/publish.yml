@@ -67,7 +67,7 @@ jobs:
     if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
     environment:
       name: pypi
-      url: https://pypi.org/project/pesapal-py/
+      url: https://pypi.org/project/pesapal-python/
     permissions:
       # Required for PyPI Trusted Publishing (OIDC) — no API token needed.
       id-token: write

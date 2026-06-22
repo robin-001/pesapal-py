@@ -1,4 +1,4 @@
-# pesapal-py
+# pesapal-python
 
 A lightweight Python SDK for the [Pesapal API v3](https://developer.pesapal.com/),
 covering authentication, order submission, transaction status, refunds and
@@ -18,13 +18,13 @@ STK push from the hosted payment page.
 ## Installation
 
 ```bash
-pip install pesapal-py
+pip install pesapal-python
 ```
 
 To use the Selenium mobile-money helper (requires Google Chrome + chromedriver):
 
 ```bash
-pip install "pesapal-py[mobilemoney]"
+pip install "pesapal-python[mobilemoney]"
 ```
 
 ## Configuration via `.env`
