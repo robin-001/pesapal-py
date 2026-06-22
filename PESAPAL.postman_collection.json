@@ -1,0 +1,1012 @@
+{
+  "info": {
+    "_postman_id": "ed63ac42-58b5-458c-85a4-5cea2599e436",
+    "name": "PESAPAL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1710318",
+    "_collection_link": "https://go.postman.co/collection/1710318-ed63ac42-58b5-458c-85a4-5cea2599e436?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "if (response.token) {",
+              "    pm.environment.set(\"token\", response.token);",
+              "}",
+              "",
+              "if (response.expiryDate) {",
+              "    pm.environment.set(\"expiryDate\", response.expiryDate);",
+              "}",
+              "",
+              "console.log(\"Token and expiryDate saved to environment variables.\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true,
+          "user-agent": true
+        }
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"consumer_key\": \"{{consumer_key}}\",\r\n  \"consumer_secret\": \"{{consumer_secret}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Auth/RequestToken",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Auth",
+            "RequestToken"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Direct Mobile STK",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"msisdn\": \"{{msisdn}}\",\r\n    \"payment_method\": \"MTNUG\",\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": \"500\",\r\n    \"description\": \"{{$randomNoun}}\",\r\n    \"callback_url\": \"{{ipn_url}}\",\r\n    \"notification_id\": \"{{ipn_id}}\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"angstromug@gmail.com\",\r\n        \"phone_number\": \"{{msisdn}}\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"Robinson\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"Okello\",\r\n        \"line_1\": \"{{$randomStreetAddress}}\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"{{$randomCity}}\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/transactions/stk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "transactions",
+            "stk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "IPN URL Registration",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "consumer_key",
+            "value": "{{consumer_key}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "consumer_secret",
+            "value": "{{consumer_secret}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"ipn_notification_type\": \"POST\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/URLSetup/RegisterIPN/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "URLSetup",
+            "RegisterIPN",
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "IPN URL Registration",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              },
+              {
+                "key": "consumer_key",
+                "value": "{{consumer_key}}",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "consumer_secret",
+                "value": "{{consumer_secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"ipn_notification_type\": \"POST\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/URLSetup/RegisterIPN/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "URLSetup",
+                "RegisterIPN",
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Fri, 12 Jun 2026 09:57:40 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block, 1; mode=block"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "API3"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "content-security-policy",
+              "value": "default-src 'self';style-src 'self';"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "set-cookie",
+              "value": "__cf_bm=6o0DMcA_6a8DW.qY5Ha1hU4mu4oRzxJ_IFl6taXyt08-1781258260.3019147-1.0.1.1-Vr.iC2r5hZGKdjcSji0vPW_GqJLhKIkvS_fKbV7CaHs80LFRmgsB4wWNIXaNu914zWq.3UdartSiAEsXnPH2Lj5uu5sgCd8OqMnWjlmivWPVqHfRA.mwtdvXUN7WH3rH; HttpOnly; SameSite=None; Secure; Path=/; Domain=pesapal.com; Expires=Fri, 12 Jun 2026 10:27:40 GMT"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a0a7fe1eef80c836-EBB"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\n    \"created_date\": \"2026-06-12T09:57:18.95\",\n    \"ipn_id\": \"8ab399f9-8dcc-45a3-9d99-da45ccc5fd50\",\n    \"notification_type\": 0,\n    \"ipn_notification_type_description\": \"GET\",\n    \"ipn_status\": 1,\n    \"ipn_status_decription\": \"Active\",\n    \"status\": \"200\",\n    \"message\": \"Request processed successfully\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Registered IPNs",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/URLSetup/GetIpnList",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "URLSetup",
+            "GetIpnList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Order Request",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": 1000.00,\r\n    \"description\": \"Test payment for {{$randomBsNoun}}\",\r\n    \"callback_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"redirect_mode\": \"\",\r\n    \"notification_id\": \"11cea60c-825e-4f70-bce7-da5620492f54\",\r\n    \"branch\": \"Angstrom HQ\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"{{email}}\",\r\n        \"phone_number\": \"{{msisdn}}\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"{{first_name}}\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"{{last_name}}\",\r\n        \"line_1\": \"{{company}}\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}    ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Transactions/SubmitOrderRequest",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Transactions",
+            "SubmitOrderRequest"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Submit Order Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": 1000.00,\r\n    \"description\": \"Test payment for {{$randomBsNoun}}\",\r\n    \"callback_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"redirect_mode\": \"\",\r\n    \"notification_id\": \"11cea60c-825e-4f70-bce7-da5620492f54\",\r\n    \"branch\": \"Angstrom HQ\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"okellorobinson@aim.com\",\r\n        \"phone_number\": \"0723xxxxxx\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"Robinson\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"Okello\",\r\n        \"line_1\": \"Angstrom Limited\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}    ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/Transactions/SubmitOrderRequest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "Transactions",
+                "SubmitOrderRequest"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Fri, 12 Jun 2026 09:58:44 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block, 1; mode=block"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "API3"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "content-security-policy",
+              "value": "default-src 'self';style-src 'self';"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a0a7ffa94e35c836-EBB"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"order_tracking_id\": \"99631eb7-84b0-4739-b31a-da457cdaeb6e\",\n    \"merchant_reference\": \"e4ac513f-9a7e-403d-9fa5-071019f6e988\",\n    \"redirect_url\": \"https://pay.pesapal.com/iframe/PesapalIframe3/Index?OrderTrackingId=99631eb7-84b0-4739-b31a-da457cdaeb6e\",\n    \"error\": null,\n    \"status\": \"200\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Transaction Status",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true,
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": 1000.00,\r\n    \"description\": \"Test payment for {{$randomBsNoun}}\",\r\n    \"callback_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"redirect_mode\": \"\",\r\n    \"notification_id\": \"{{$randomUUID}}\",\r\n    \"branch\": \"Angstrom HQ\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"okellorobinson@aim.com\",\r\n        \"phone_number\": \"0723xxxxxx\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"Robinson\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"Okello\",\r\n        \"line_1\": \"Angstrom Limited\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}    ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Transactions/GetTransactionStatus?orderTrackingId=99631eb7-84b0-4739-b31a-da457cdaeb6e",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Transactions",
+            "GetTransactionStatus"
+          ],
+          "query": [
+            {
+              "key": "orderTrackingId",
+              "value": "99631eb7-84b0-4739-b31a-da457cdaeb6e"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get Transaction Status",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": 1000.00,\r\n    \"description\": \"Test payment for {{$randomBsNoun}}\",\r\n    \"callback_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"redirect_mode\": \"\",\r\n    \"notification_id\": \"{{$randomUUID}}\",\r\n    \"branch\": \"Angstrom HQ\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"okellorobinson@aim.com\",\r\n        \"phone_number\": \"0723xxxxxx\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"Robinson\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"Okello\",\r\n        \"line_1\": \"Angstrom Limited\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}    ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/Transactions/GetTransactionStatus?orderTrackingId=99631eb7-84b0-4739-b31a-da457cdaeb6e",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "Transactions",
+                "GetTransactionStatus"
+              ],
+              "query": [
+                {
+                  "key": "orderTrackingId",
+                  "value": "99631eb7-84b0-4739-b31a-da457cdaeb6e"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Fri, 12 Jun 2026 10:10:31 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block, 1; mode=block"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "API3"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "content-security-policy",
+              "value": "default-src 'self';style-src 'self';"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a0a810ec1b93c835-EBB"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"payment_method\": \"MTNUG\",\n    \"amount\": 1000,\n    \"created_date\": \"2026-06-12T13:03:03.843\",\n    \"confirmation_code\": \"41337482098\",\n    \"order_tracking_id\": \"99631eb7-84b0-4739-b31a-da457cdaeb6e\",\n    \"payment_status_description\": \"Completed\",\n    \"description\": null,\n    \"message\": \"Request processed successfully\",\n    \"payment_account\": \"2567xxx65459\",\n    \"call_back_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal?OrderTrackingId=99631eb7-84b0-4739-b31a-da457cdaeb6e&OrderMerchantReference=e4ac513f-9a7e-403d-9fa5-071019f6e988\",\n    \"status_code\": 1,\n    \"merchant_reference\": \"e4ac513f-9a7e-403d-9fa5-071019f6e988\",\n    \"account_number\": null,\n    \"payment_status_code\": \"\",\n    \"currency\": \"UGX\",\n    \"error\": {\n        \"error_type\": null,\n        \"code\": null,\n        \"message\": null\n    },\n    \"status\": \"200\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Refund Request",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"confirmation_code\": \"41337482098\",\r\n    \"amount\": \"1000.00\",\r\n    \"username\": \"Robinson Okello\",\r\n    \"remarks\": \"Service not offered\"\r\n}    ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Transactions/RefundRequest",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Transactions",
+            "RefundRequest"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Refund Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"confirmation_code\": \"41337482098\",\r\n    \"amount\": \"1000.00\",\r\n    \"username\": \"Robinson Okello\",\r\n    \"remarks\": \"Service not offered\"\r\n}    ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/Transactions/RefundRequest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "Transactions",
+                "RefundRequest"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Fri, 12 Jun 2026 10:29:07 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block, 1; mode=block"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "API3"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "content-security-policy",
+              "value": "default-src 'self';style-src 'self';"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a0a82c2ba84cc84d-EBB"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"200\",\n    \"message\": \"Refund request successfully\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Order Cancellation",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"{{$randomUUID}}\",\r\n    \"currency\": \"UGX\",\r\n    \"amount\": 1000.00,\r\n    \"description\": \"Test payment for {{$randomBsNoun}}\",\r\n    \"callback_url\": \"https://api.angstrom-technologies.ug.com/payments/webhook/pesapal\",\r\n    \"redirect_mode\": \"\",\r\n    \"notification_id\": \"{{$randomUUID}}\",\r\n    \"branch\": \"Angstrom HQ\",\r\n    \"billing_address\": {\r\n        \"email_address\": \"okellorobinson@aim.com\",\r\n        \"phone_number\": \"0723xxxxxx\",\r\n        \"country_code\": \"UG\",\r\n        \"first_name\": \"Robinson\",\r\n        \"middle_name\": \"\",\r\n        \"last_name\": \"Okello\",\r\n        \"line_1\": \"Angstrom Limited\",\r\n        \"line_2\": \"\",\r\n        \"city\": \"\",\r\n        \"state\": \"\",\r\n        \"postal_code\": \"\",\r\n        \"zip_code\": \"\"\r\n    }\r\n}    ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Transactions/CancelOrder",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Transactions",
+            "CancelOrder"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order Cancellation Copy",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<!--?xml version=\"1.0\" encoding=\"utf-8\" ?-->\r\n2   <PesapalDirectOrderInfo xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\r\n   amount=\"100.00\" description=\"Order payment\" type=\"MERCHANT\" reference=\"12\" firstname=\"Foo\" lastname=\"Bar\"\r\n   email=\"foo@bar.com\" xmlns=\"http://www.pesapal.com\"></PesapalDirectOrderInfo>\r\n",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.pesapal.com/API/PostPesapalDirectOrderV4",
+          "protocol": "https",
+          "host": [
+            "www",
+            "pesapal",
+            "com"
+          ],
+          "path": [
+            "API",
+            "PostPesapalDirectOrderV4"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "msisdn",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "first_name",
+      "value": ""
+    },
+    {
+      "key": "last_name",
+      "value": ""
+    },
+    {
+      "key": "company",
+      "value": ""
+    }
+  ]
+}

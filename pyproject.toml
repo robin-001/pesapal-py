@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pesapal-py"
+version = "0.1.0"
+description = "Python SDK for the Pesapal API v3 (authentication, orders, transaction status, refunds, cancellations) with an optional Selenium mobile-money helper."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Pesapal SDK Contributors" }]
+keywords = ["pesapal", "payments", "mobile money", "uganda", "kenya", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "requests>=2.25",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+mobilemoney = ["selenium>=4.10"]
+dev = ["pytest>=7", "responses>=0.23", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/your-org/pesapal-py"
+Documentation = "https://github.com/your-org/pesapal-py#readme"
+Source = "https://github.com/your-org/pesapal-py"
+"Bug Tracker" = "https://github.com/your-org/pesapal-py/issues"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pesapal = ["py.typed"]
